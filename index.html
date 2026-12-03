@@ -12,6 +12,7 @@
             --card-bg: #0c0c0c;
             --neon-white: #ffffff;
             --accent-blue: #0088ff;
+            --alert-red: #ff3b3b;
             --text-main: #f0f0f0;
             --text-muted: #888888;
         }
@@ -47,7 +48,7 @@
         .neon-wrapper {
             position: relative;
             width: 100%;
-            max-width: 480px; /* Vista móvil por defecto */
+            max-width: 480px;
             border-radius: 20px;
             overflow: hidden;
             padding: 3px;
@@ -130,6 +131,7 @@
             line-height: 1.6;
             margin-bottom: 25px;
             padding: 0 5px;
+            text-align: justify;
         }
 
         .section-title {
@@ -145,7 +147,7 @@
         }
 
         .features-list {
-            text-align: left;
+            text-align: justify;
             list-style: none;
             margin-bottom: 15px;
         }
@@ -155,10 +157,106 @@
             color: var(--text-muted);
             margin-bottom: 12px;
             line-height: 1.5;
+            text-align: justify;
         }
 
         .features-list li strong {
             color: var(--neon-white);
+        }
+
+        /* Apartado de Noticias */
+        .news-card {
+            background: #111111;
+            border: 1px solid #242424;
+            border-radius: 12px;
+            overflow: hidden;
+            text-align: left;
+            margin-bottom: 22px;
+            transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .news-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        .news-img-box {
+            position: relative;
+            width: 100%;
+            max-height: 280px;
+            overflow: hidden;
+            background: #080808;
+        }
+
+        .news-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
+
+        .news-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(255, 59, 59, 0.92);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .news-body {
+            padding: 16px;
+        }
+
+        .news-date {
+            font-size: 0.75rem;
+            color: var(--accent-blue);
+            font-weight: 600;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .news-title {
+            font-size: 1rem;
+            color: var(--neon-white);
+            margin-bottom: 8px;
+            line-height: 1.35;
+            text-align: left;
+        }
+
+        .news-excerpt {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 14px;
+            text-align: justify;
+        }
+
+        .news-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #1a1a1a;
+            color: var(--neon-white);
+            border: 1px solid #333333;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .news-btn:hover {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+            color: #ffffff;
         }
 
         /* Video responsivo 16:9 */
@@ -255,6 +353,7 @@
             font-size: 0.85rem;
             color: var(--text-muted);
             line-height: 1.5;
+            text-align: justify;
         }
 
         .footer {
@@ -264,6 +363,84 @@
             font-size: 0.78rem;
             color: #555555;
             letter-spacing: 0.5px;
+            text-align: center;
+        }
+
+        /* Modal para leer la noticia completa */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.82);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #101010;
+            border: 1px solid #2b2b2b;
+            border-radius: 16px;
+            max-width: 580px;
+            width: 100%;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 24px;
+            text-align: left;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.95);
+        }
+
+        .modal-close {
+            position: sticky;
+            top: 0;
+            float: right;
+            background: #1d1d1d;
+            color: var(--neon-white);
+            border: 1px solid #333;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: var(--alert-red);
+            border-color: var(--alert-red);
+        }
+
+        .modal-img {
+            width: 100%;
+            max-height: 320px;
+            object-fit: contain;
+            background: #070707;
+            border-radius: 10px;
+            margin: 12px 0 18px 0;
+        }
+
+        .modal-text {
+            font-size: 0.92rem;
+            color: #dcdcdc;
+            line-height: 1.65;
+            white-space: pre-line;
+            text-align: justify;
+        }
+
+        .modal-tags {
+            margin-top: 16px;
+            font-size: 0.8rem;
+            color: var(--accent-blue);
+            line-height: 1.6;
         }
 
         /* =========================================================
@@ -275,7 +452,7 @@
             }
 
             .neon-wrapper {
-                max-width: 1050px; /* Se expande para aprovechar monitores */
+                max-width: 1080px;
             }
 
             .container {
@@ -284,13 +461,12 @@
 
             .layout-grid {
                 display: grid;
-                grid-template-columns: 1fr 1.2fr; /* Izquierda info, derecha multimedia y links */
+                grid-template-columns: 0.95fr 1.25fr;
                 gap: 50px;
                 align-items: start;
                 text-align: left;
             }
 
-            /* Columna izquierda alineada para lectura web */
             .col-left {
                 position: sticky;
                 top: 20px;
@@ -318,13 +494,13 @@
             .bio {
                 padding: 0;
                 font-size: 1rem;
+                text-align: justify;
             }
 
             .col-right .section-title:first-child {
                 margin-top: 0;
             }
 
-            /* Botones de redes en cuadrícula de 2x2 en escritorio */
             .social-grid {
                 display: grid;
                 grid-template-columns: repeat(2, 1fr);
@@ -339,7 +515,7 @@
         <div class="container">
             <div class="layout-grid">
                 
-                <!-- COLUMNA IZQUIERDA (Marca, Bio y Propuesta de Valor) -->
+                <!-- COLUMNA IZQUIERDA -->
                 <div class="col-left">
                     <div class="logo-container">
                         <img src="logo.jpg" alt="Ciberseguridad en Simple" class="brand-logo">
@@ -366,8 +542,28 @@
                     </div>
                 </div>
 
-                <!-- COLUMNA DERECHA (Video Destacado, Redes y Portafolio) -->
+                <!-- COLUMNA DERECHA -->
                 <div class="col-right">
+                    <!-- Apartado de Noticias -->
+                    <div class="section-title">Noticias y alertas</div>
+                    <article class="news-card">
+                        <div class="news-img-box">
+                            <span class="news-badge">Alerta Phishing</span>
+                            <img src="alerta-previred.jpg" alt="Alerta correo falso de Previred">
+                        </div>
+                        <div class="news-body">
+                            <span class="news-date">Diciembre 2026</span>
+                            <h2 class="news-title">¡No hagas clic! Están falsificando a Previred con correos de cobranza</h2>
+                            <p class="news-excerpt">
+                                Circula un correo falso con logo, folio y botón de "Descargar Cotizaciones Pendientes" que busca robar claves o infectar equipos.
+                            </p>
+                            <button type="button" class="news-btn" onclick="abrirNoticia()">
+                                <i class="fa-solid fa-circle-info"></i> Leer alerta completa
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Video Destacado -->
                     <div class="section-title">Video destacado</div>
                     <div class="video-wrapper">
                         <iframe 
@@ -378,6 +574,7 @@
                         </iframe>
                     </div>
 
+                    <!-- Redes Sociales -->
                     <div class="section-title">Redes sociales oficiales</div>
                     <div class="social-grid">
                         <a href="https://youtube.com/@ciberseguridad.en.simple" target="_blank" class="btn">
@@ -394,6 +591,7 @@
                         </a>
                     </div>
 
+                    <!-- Portafolio -->
                     <div class="section-title">Portafolio y proyectos</div>
                     <a href="https://www.masterdg.cl" target="_blank" class="btn">
                         <i class="fa-solid fa-globe"></i> MasterDG — Desarrollo Web
@@ -407,6 +605,63 @@
             </div>
         </div>
     </div>
+
+    <!-- Modal de Noticia Completa -->
+    <div id="modalNoticia" class="modal-overlay" onclick="cerrarFuera(event)">
+        <div class="modal-content">
+            <button type="button" class="modal-close" onclick="cerrarNoticia()" aria-label="Cerrar">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span class="news-date">ALERTA DE SEGURIDAD • PREVIRED</span>
+            <h2 class="news-title" style="font-size: 1.15rem; margin-top: 4px;">🚨 ¡NO HAGAS CLIC! ESTÁN FALSIFICANDO A PREVIRED 🚨</h2>
+            <img src="alerta-previred.jpg" alt="Correo falso de Previred" class="modal-img">
+            <div class="modal-text">Este correo me llegó hoy. Se ve real. Tiene logo, folio, botón morado y todo.
+
+ES UNA ESTAFA.
+
+El botón no te lleva a Previred. Te lleva a una página falsa para robarte la clave o infectar tu equipo.
+
+Antes de hacer clic en cualquier correo de este tipo, revisa esto:
+
+1. ¿QUIÉN LO ENVÍA?
+Este venía de supply@sarl-universal-ship-suppliers.com
+Previred real solo usa @previred.com. Si el remitente es raro, es falso.
+
+2. ¿A DÓNDE VA EL BOTÓN?
+Este botón apuntaba a cloudapp.azure.com
+Previred real es SOLO previred.com. Nunca a un link extraño.
+
+3. ¿TE ESTÁ APURANDO CON MIEDO?
+Decía “cotizaciones impagas” y “descargar pendientes”.
+El miedo hace que hagas clic sin pensar. Esa es la trampa.
+
+Si te llega, haz esto:
+1. NO hagas clic. NO descargues nada. 2. Márcalo como phishing en tu correo. 3. Si quieres verificar, abre tu navegador y escribe tú mismo previred.com. Nunca entres desde el correo.
+
+Comparte esta publicación. Hoy le puede llegar a tu mamá, a tu abuela, a tu compañero de trabajo. Y este correo está tan bien hecho que cualquiera puede caer.
+
+¿Te llegó uno igual? Déjalo en los comentarios 👇</div>
+            <div class="modal-tags">
+                #CiberseguridadEnSimple #Previred #Phishing #Estafa #Ciberseguridad #Chile #Alerta #SeguridadDigital #NoCaigas
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function abrirNoticia() {
+            document.getElementById('modalNoticia').classList.add('active');
+        }
+
+        function cerrarNoticia() {
+            document.getElementById('modalNoticia').classList.remove('active');
+        }
+
+        function cerrarFuera(event) {
+            if (event.target.id === 'modalNoticia') {
+                cerrarNoticia();
+            }
+        }
+    </script>
 
 </body>
 </html>
