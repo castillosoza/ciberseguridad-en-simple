@@ -35,6 +35,18 @@
             overflow-x: hidden;
         }
 
+        /* Fondo animado estilo Matrix */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            opacity: 0.28; /* Sutil para que no distraiga de la lectura */
+            pointer-events: none;
+        }
+
         @keyframes slideUp {
             0% { opacity: 0; transform: translateY(30px); }
             100% { opacity: 1; transform: translateY(0); }
@@ -47,13 +59,14 @@
 
         .neon-wrapper {
             position: relative;
+            z-index: 1; /* Por encima del fondo Matrix */
             width: 100%;
             max-width: 480px;
             border-radius: 20px;
             overflow: hidden;
             padding: 3px;
             animation: slideUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.9);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.95);
             transition: max-width 0.3s ease;
         }
 
@@ -371,7 +384,7 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.82);
+            background: rgba(0, 0, 0, 0.85);
             backdrop-filter: blur(4px);
             z-index: 999;
             justify-content: center;
@@ -511,6 +524,9 @@
 </head>
 <body>
 
+    <!-- Canvas del efecto Matrix -->
+    <canvas id="matrix-canvas"></canvas>
+
     <div class="neon-wrapper">
         <div class="container">
             <div class="layout-grid">
@@ -636,7 +652,9 @@ Decía “cotizaciones impagas” y “descargar pendientes”.
 El miedo hace que hagas clic sin pensar. Esa es la trampa.
 
 Si te llega, haz esto:
-1. NO hagas clic. NO descargues nada. 2. Márcalo como phishing en tu correo. 3. Si quieres verificar, abre tu navegador y escribe tú mismo previred.com. Nunca entres desde el correo.
+1. NO hagas clic. NO descargues nada.
+2. Márcalo como phishing en tu correo.
+3. Si quieres verificar, abre tu navegador y escribe tú mismo previred.com. Nunca entres desde el correo.
 
 Comparte esta publicación. Hoy le puede llegar a tu mamá, a tu abuela, a tu compañero de trabajo. Y este correo está tan bien hecho que cualquiera puede caer.
 
@@ -648,6 +666,7 @@ Comparte esta publicación. Hoy le puede llegar a tu mamá, a tu abuela, a tu co
     </div>
 
     <script>
+        // Modal de noticias
         function abrirNoticia() {
             document.getElementById('modalNoticia').classList.add('active');
         }
@@ -661,6 +680,52 @@ Comparte esta publicación. Hoy le puede llegar a tu mamá, a tu abuela, a tu co
                 cerrarNoticia();
             }
         }
+
+        // Animación Matrix de fondo
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let width, height, columns, drops;
+        const fontSize = 15;
+        // Mezcla de binario y caracteres hexadecimales/katakana clásicos
+        const chars = '0101011001ABCDEFアイウエオカキクケコサシスセソタチツテト01';
+
+        function initMatrix() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            columns = Math.floor(width / fontSize);
+            drops = Array(columns).fill(1).map(() => Math.floor(Math.random() * -40));
+        }
+
+        function drawMatrix() {
+            // Estela oscura semi-transparente
+            ctx.fillStyle = 'rgba(5, 5, 5, 0.08)';
+            ctx.fillRect(0, 0, width, height);
+
+            ctx.font = fontSize + 'px monospace';
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = chars[Math.floor(Math.random() * chars.length)];
+                
+                // Destello blanco en la punta de algunas gotas y azul neón en el resto
+                if (Math.random() > 0.94) {
+                    ctx.fillStyle = '#ffffff';
+                } else {
+                    ctx.fillStyle = '#0088ff';
+                }
+
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        initMatrix();
+        window.addEventListener('resize', initMatrix);
+        setInterval(drawMatrix, 45);
     </script>
 
 </body>
