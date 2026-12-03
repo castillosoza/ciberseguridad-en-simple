@@ -43,7 +43,7 @@
             width: 100%;
             height: 100%;
             z-index: 0;
-            opacity: 0.28; /* Sutil para que no distraiga de la lectura */
+            opacity: 0.28;
             pointer-events: none;
         }
 
@@ -59,7 +59,7 @@
 
         .neon-wrapper {
             position: relative;
-            z-index: 1; /* Por encima del fondo Matrix */
+            z-index: 1;
             width: 100%;
             max-width: 480px;
             border-radius: 20px;
@@ -175,6 +175,35 @@
 
         .features-list li strong {
             color: var(--neon-white);
+        }
+
+        .contacto-box {
+            background: #111111;
+            border: 1px dashed #333333;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            text-align: left;
+            transition: border-color 0.3s ease;
+        }
+
+        .contacto-box:hover {
+            border-color: var(--neon-white);
+        }
+
+        .contacto-box h3 {
+            font-size: 0.95rem;
+            color: var(--neon-white);
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .contacto-box p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            text-align: justify;
         }
 
         /* Apartado de Noticias */
@@ -341,34 +370,6 @@
             transform: scale(1.15);
         }
 
-        .contacto-box {
-            background: #111111;
-            border: 1px dashed #333333;
-            padding: 18px;
-            border-radius: 10px;
-            margin-top: 25px;
-            text-align: left;
-            transition: border-color 0.3s ease;
-        }
-
-        .contacto-box:hover {
-            border-color: var(--neon-white);
-        }
-
-        .contacto-box h3 {
-            font-size: 0.95rem;
-            color: var(--neon-white);
-            margin-bottom: 8px;
-            letter-spacing: 0.5px;
-        }
-
-        .contacto-box p {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-            text-align: justify;
-        }
-
         .footer {
             margin-top: 30px;
             padding-top: 20px;
@@ -526,7 +527,7 @@
         <div class="container">
             <div class="layout-grid">
                 
-                <!-- COLUMNA IZQUIERDA (Marca, Bio, Redes, Portafolio, Propuesta y Asesorías) -->
+                <!-- COLUMNA IZQUIERDA: Marca, Bio, ¿Por qué elegir?, Asesorías, RRSS y Portafolio -->
                 <div class="col-left">
                     <div class="logo-container">
                         <img src="logo.jpg" alt="Ciberseguridad en Simple" class="brand-logo">
@@ -540,7 +541,19 @@
                         Traducimos conceptos complejos de seguridad digital a un lenguaje sencillo. Aprende a proteger tus datos y los de tu familia en el día a día.
                     </p>
 
-                    <!-- Redes Sociales -->
+                    <div class="section-title">¿Por qué elegir este espacio?</div>
+                    <ul class="features-list">
+                        <li><strong>Cero tecnicismos:</strong> Explicaciones claras y directas para que entiendas la ciberseguridad sin enredos.</li>
+                        <li><strong>Protección real:</strong> Soluciones efectivas contra estafas, vulnerabilidades y ataques digitales cotidianos.</li>
+                        <li><strong>Compromiso local:</strong> Enfoque riguroso pensado en proteger tu información y la de tu entorno.</li>
+                    </ul>
+
+                    <div class="contacto-box">
+                        <h3>💬 Asesorías y Capacitaciones</h3>
+                        <p>¿Necesitas blindar tu PYME o aprender seguridad digital desde cero? Hablemos por Mensaje Directo (DM) en mis redes sociales para coordinar asesorías o charlas personalizadas.</p>
+                    </div>
+
+                    <!-- Redes Sociales (debajo del cuadro de asesorías) -->
                     <div class="section-title">Redes sociales oficiales</div>
                     <div class="social-grid">
                         <a href="https://youtube.com/@ciberseguridad.en.simple" target="_blank" class="btn">
@@ -557,26 +570,14 @@
                         </a>
                     </div>
 
-                    <!-- Portafolio -->
+                    <!-- Portafolio (debajo de redes sociales) -->
                     <div class="section-title">Portafolio y proyectos</div>
                     <a href="https://www.masterdg.cl" target="_blank" class="btn">
                         <i class="fa-solid fa-globe"></i> MasterDG — Desarrollo Web
                     </a>
-
-                    <div class="section-title">¿Por qué elegir este espacio?</div>
-                    <ul class="features-list">
-                        <li><strong>Cero tecnicismos:</strong> Explicaciones claras y directas para que entiendas la ciberseguridad sin enredos.</li>
-                        <li><strong>Protección real:</strong> Soluciones efectivas contra estafas, vulnerabilidades y ataques digitales cotidianos.</li>
-                        <li><strong>Compromiso local:</strong> Enfoque riguroso pensado en proteger tu información y la de tu entorno.</li>
-                    </ul>
-
-                    <div class="contacto-box">
-                        <h3>💬 Asesorías y Capacitaciones</h3>
-                        <p>¿Necesitas blindar tu PYME o aprender seguridad digital desde cero? Hablemos por Mensaje Directo (DM) en mis redes sociales para coordinar asesorías o charlas personalizadas.</p>
-                    </div>
                 </div>
 
-                <!-- COLUMNA DERECHA (Video Destacado y Noticias) -->
+                <!-- COLUMNA DERECHA: Video Destacado y Noticias -->
                 <div class="col-right">
                     <!-- Video Destacado (siempre arriba en esta columna) -->
                     <div class="section-title">Video destacado</div>
@@ -682,7 +683,6 @@ Si te llegó uno igual, compártelo o avísame por mis redes sociales. 🚨</div
 
         let width, height, columns, drops;
         const fontSize = 15;
-        // Mezcla de binario y caracteres hexadecimales/katakana clásicos
         const chars = '0101011001ABCDEFアイウエオカキクケコサシスセソタチツテト01';
 
         function initMatrix() {
@@ -693,7 +693,6 @@ Si te llegó uno igual, compártelo o avísame por mis redes sociales. 🚨</div
         }
 
         function drawMatrix() {
-            // Estela oscura semi-transparente
             ctx.fillStyle = 'rgba(5, 5, 5, 0.08)';
             ctx.fillRect(0, 0, width, height);
 
@@ -702,7 +701,6 @@ Si te llegó uno igual, compártelo o avísame por mis redes sociales. 🚨</div
             for (let i = 0; i < drops.length; i++) {
                 const text = chars[Math.floor(Math.random() * chars.length)];
                 
-                // Destello blanco en la punta de algunas gotas y azul neón en el resto
                 if (Math.random() > 0.94) {
                     ctx.fillStyle = '#ffffff';
                 } else {
